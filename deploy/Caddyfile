@@ -1,0 +1,10 @@
+# Only these domains are served. Requests for any other domain pointing at
+# this server get no site and no certificate.
+ognjendrazic.com {
+	encode zstd gzip
+	reverse_proxy web:8080
+}
+
+www.ognjendrazic.com {
+	redir https://ognjendrazic.com{uri} permanent
+}
