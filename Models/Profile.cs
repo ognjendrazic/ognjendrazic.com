@@ -13,7 +13,6 @@ public class Profile
     public List<string> Stack { get; set; } = [];
     public List<string> Interests { get; set; } = [];
     public List<ProfileLink> Links { get; set; } = [];
-    public string SourceUrl { get; set; } = "";
 }
 
 public class ProfileLink
