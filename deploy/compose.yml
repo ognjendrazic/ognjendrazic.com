@@ -1,0 +1,38 @@
+# Runs on the droplet from /opt/ognjendrazic.com.
+services:
+  web:
+    image: ghcr.io/ognjendrazic/ognjendrazic.com:latest
+    restart: unless-stopped
+    environment:
+      # Trust X-Forwarded-For/Proto from Caddy, so the app knows requests arrived over HTTPS.
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    labels:
+      # Watchtower only updates containers with this label.
+      com.centurylinklabs.watchtower.enable: "true"
+
+  caddy:
+    image: caddy:2.11.9
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+
+  watchtower:
+    image: nickfedor/watchtower:1.24.2
+    restart: unless-stopped
+    command: --label-enable --cleanup --interval 300
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      # GHCR login, created with `docker login ghcr.io` on the droplet.
+      - /root/.docker/config.json:/config.json:ro
+
+volumes:
+  caddy_data:
+  caddy_config:

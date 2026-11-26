@@ -14,6 +14,18 @@ Personal website for Ognjen Drazic, served at <https://ognjendrazic.com>. It is 
 - `Views/Home/`: `Index` (terminal boot log) and `Status` (error status page).
 - `wwwroot/css/site.css` and `wwwroot/js/site.js`: styles and the typing animation.
 - `Program.cs`: services, options binding and the request pipeline.
+- `Dockerfile`: multi-stage image build (SDK to build, ASP.NET runtime to run, non-root user).
+- `deploy/`: `compose.yml` and `Caddyfile` used on the droplet.
+
+## Hosting
+
+Runs on a DigitalOcean droplet with Docker Compose (`deploy/compose.yml`, in `/opt/ognjendrazic.com` on the server):
+
+- Every push to `main` runs the checks, then builds the image and pushes it to GHCR as `:latest` and `:<commit-sha>`.
+- Watchtower on the droplet polls GHCR every 5 minutes and restarts the `web` container when `:latest` changes. It only touches containers labelled `com.centurylinklabs.watchtower.enable`.
+- Caddy terminates HTTPS and serves only `ognjendrazic.com` (and redirects `www`). Add new domains in `deploy/Caddyfile`.
+- Rollback: pin `web` in `compose.yml` to a previous `:<commit-sha>` tag.
+- Changes to `deploy/` are not applied automatically; copy them to the server and run `docker compose up -d`.
 
 ## Commands
 
@@ -48,7 +60,7 @@ This is a small personal site. Its job is to **present who I am and what I do, c
 - **Accessible and responsive.** Use semantic HTML, keep text readable on phones, and respect `prefers-reduced-motion` for animations.
 - **No speculative features.** Don't add things "for later" that nothing uses yet.
 - **Keep it boring and reliable.** It must keep running unattended. Prefer the simple, well-documented option over the clever one.
-- **No secrets in the repo.** It is public. Keep keys and connection strings out of `appsettings*.json` and use user secrets or environment variables.
+- **No secrets in the repo.** Treat it as public. Keep keys and connection strings out of `appsettings*.json` and use user secrets or environment variables.
 - **When in doubt, ask** rather than adding complexity.
 
 ## Git
