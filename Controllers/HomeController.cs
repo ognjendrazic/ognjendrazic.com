@@ -14,9 +14,7 @@ public class HomeController(IOptions<Profile> profileOptions) : Controller
         var entries = new List<(string Level, string Label, string Value, bool IsQuoted)>
         {
             ("inf", "user: name", profile.Name, true),
-            ("inf", "user: role", profile.Role, true),
             ("inf", "user: location", profile.Location, true),
-            ("inf", "stack", string.Join(", ", profile.Stack), false),
             ("inf", "interests", string.Join(", ", profile.Interests), false),
             ("wrn", "coffee", "level low, continuing anyway", false),
         };
@@ -30,7 +28,7 @@ public class HomeController(IOptions<Profile> profileOptions) : Controller
             bootLog.Add(new LogLine(timestamp, entry.Level, entry.Label, entry.Value, entry.IsQuoted));
         }
 
-        return View(new HomeViewModel(bootLog, profile.Links));
+        return View(new HomeViewModel(profile, bootLog));
     }
 
     // Program.cs re-executes requests that end in an error status (e.g. 404) here,
