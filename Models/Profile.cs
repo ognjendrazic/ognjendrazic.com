@@ -10,6 +10,10 @@ public class Profile
     public string Role { get; set; } = "";
     public string Location { get; set; } = "";
     public string Description { get; set; } = "";
+    public string Intro { get; set; } = "";
+    public string About { get; set; } = "";
+    public List<ProfileProject> Projects { get; set; } = [];
+    public List<ProfileJob> WorkHistory { get; set; } = [];
     public List<string> Stack { get; set; } = [];
     public List<string> Interests { get; set; } = [];
     public List<ProfileLink> Links { get; set; } = [];
@@ -19,7 +23,24 @@ public class ProfileLink
 {
     public string Label { get; set; } = "";
     public string Url { get; set; } = "";
+}
 
-    // Shown in the terminal without the scheme, e.g. "github.com/ognjendrazic".
-    public string DisplayUrl => Url.Replace("https://", "").TrimEnd('/');
+public class ProfileProject
+{
+    public string Name { get; set; } = "";
+    public string Category { get; set; } = "";
+    public string Description { get; set; } = "";
+    public string Url { get; set; } = "";
+    public List<string> Tags { get; set; } = [];
+}
+
+public class ProfileJob
+{
+    public string Role { get; set; } = "";
+    public string Employer { get; set; } = "";
+    public string Badge { get; set; } = "";
+    public string Location { get; set; } = "";
+    public string Period { get; set; } = "";
+    public bool IsCurrent { get; set; }
+    public string Description { get; set; } = "";
 }
