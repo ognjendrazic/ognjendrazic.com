@@ -48,7 +48,10 @@
                             <li>@tag</li>
                         }
                     </ul>
-                    <a class="project-link" href="@project.Url">View @project.Name on GitHub <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
+                    @if (!string.IsNullOrWhiteSpace(project.Url))
+                    {
+                        <a class="project-link" href="@project.Url">View @project.Name on GitHub <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
+                    }
                 </article>
             }
         </div>
