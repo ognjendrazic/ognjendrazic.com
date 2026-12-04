@@ -9,29 +9,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@(ViewData["Title"] ?? profile.Name)</title>
     <meta name="description" content="@profile.Description" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d1117'/><text x='6' y='22' font-family='monospace' font-size='16' fill='%233fb950'>&gt;_</text></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315211d'/><text x='6' y='22' font-family='monospace' font-size='16' fill='%23a2e9b3'>&gt;_</text></svg>" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
-        <a class="brand" asp-controller="Home" asp-action="Index"><span class="ok">~/</span>ognjendrazic</a>
-        <nav aria-label="Main">
-            @foreach (var link in profile.Links)
-            {
-                <a href="@link.Url">@link.Label</a>
-            }
-        </nav>
+        <div class="wrap header-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark" aria-hidden="true">&gt;_</span> <span>@profile.Name</span></a>
+            <nav aria-label="Main">
+                <a asp-controller="Home" asp-action="Index" asp-fragment="work">Work</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="about">About</a>
+                @foreach (var link in profile.Links)
+                {
+                    <a href="@link.Url">@link.Label <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
+                }
+            </nav>
+        </div>
     </header>
 
-    <main>
+    <main class="wrap site-main" id="main-content" tabindex="-1">
         @RenderBody()
     </main>
 
-    <footer class="site-footer">
+    <footer class="wrap site-footer">
         <span>&copy; @DateTime.Now.Year @profile.Name</span>
     </footer>
 
-    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

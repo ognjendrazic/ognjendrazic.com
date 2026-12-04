@@ -1,23 +1,74 @@
 @model HomeViewModel
+@{
+    var profile = Model.Profile;
+    ViewData["Title"] = $"{profile.Name} · Computer Engineering Portfolio";
+}
 
-<div class="term" role="region" aria-label="About me">
-    <div class="bar">
-        <i class="dot" style="background: #ff5f56"></i><i class="dot" style="background: #ffbd2e"></i><i class="dot" style="background: #27c93f"></i>
-        <span class="t">ognjen@uia: ~ (serial /dev/ttyACM0 @@ 115200)</span>
-    </div>
-    <div class="body">
-        <p class="ln dim">*** Booting Zephyr OS build v4.x ***</p>
-        @foreach (var line in Model.BootLog)
-        {
-            <partial name="_LogLine" model="line" />
-        }
-        <div class="gap"></div>
-        <p class="ln"><span class="ok">uart:~$</span> links</p>
-        @foreach (var link in Model.Links)
-        {
-            <p class="ln">@link.Label.ToLowerInvariant() <a href="@link.Url">@link.DisplayUrl</a></p>
-        }
-        <div class="gap"></div>
-        <p class="ln"><span class="ok">uart:~$</span> <span class="cur"></span></p>
-    </div>
+<div class="portfolio">
+    <section class="hero" aria-labelledby="intro-title">
+        <div class="intro">
+            <p class="kicker"><span class="prompt-mark" aria-hidden="true">&gt;_</span> Computer engineering portfolio</p>
+            <h1 id="intro-title">@profile.Name</h1>
+            <p class="intro-role">@profile.Role</p>
+            <p class="intro-copy">@profile.Intro</p>
+            <a class="button" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="term" aria-hidden="true">
+            <div class="bar">
+                <span class="term-controls"><i></i><i></i><i></i></span>
+                <span class="term-title">ognjen@@uia: ~ /dev/ttyACM0</span>
+            </div>
+            <div class="term-body">
+                <p class="ln dim">*** Booting Zephyr OS build v4.x ***</p>
+                @foreach (var line in Model.BootLog)
+                {
+                    <partial name="_LogLine" model="line" />
+                }
+                <p class="ln terminal-prompt"><span class="ok">uart:~$</span> <span class="cur"></span></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="portfolio-section" aria-labelledby="work-title">
+        <div class="section-heading">
+            <p class="kicker"><span class="section-index" aria-hidden="true">01 /</span> Projects</p>
+            <h2 id="work-title">Selected work</h2>
+        </div>
+        <div class="project-grid">
+            @foreach (var project in profile.Projects)
+            {
+                <article class="project">
+                    <p class="kicker project-category">@project.Category</p>
+                    <h3>@project.Name</h3>
+                    <p class="project-description">@project.Description</p>
+                    <ul class="tags" aria-label="Technologies">
+                        @foreach (var tag in project.Tags)
+                        {
+                            <li>@tag</li>
+                        }
+                    </ul>
+                    <a class="project-link" href="@project.Url">View @project.Name on GitHub <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
+                </article>
+            }
+        </div>
+    </section>
+
+    <section id="about" class="portfolio-section about" aria-labelledby="about-title">
+        <div class="section-heading">
+            <p class="kicker"><span class="section-index" aria-hidden="true">02 /</span> Profile</p>
+            <h2 id="about-title">About me</h2>
+            <p class="about-copy">@profile.About</p>
+            <p class="location">@profile.Location</p>
+        </div>
+        <div class="toolkit">
+            <h3>Tools I use</h3>
+            <ul class="tags">
+                @foreach (var item in profile.Stack)
+                {
+                    <li>@item</li>
+                }
+            </ul>
+        </div>
+    </section>
 </div>
