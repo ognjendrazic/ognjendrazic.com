@@ -8,18 +8,31 @@
     <section class="hero" aria-labelledby="intro-title">
         <div class="intro">
             <p class="kicker"><span class="prompt-mark" aria-hidden="true">&gt;_</span> Computer engineering portfolio</p>
-            <h1 id="intro-title">@profile.Name</h1>
-            <p class="intro-role">@profile.Role</p>
+            <div class="intro-identity">
+                <figure class="profile-frame">
+                    <img class="profile-photo" src="~/images/ognjen-drazic.jpg" alt="Portrait of @profile.Name" width="276" height="276" decoding="async" />
+                </figure>
+                <div>
+                    <h1 id="intro-title">@profile.Name</h1>
+                    <p class="intro-role">@profile.Role</p>
+                </div>
+            </div>
             <p class="intro-copy">@profile.Intro</p>
-            <a class="button" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+            <div class="intro-actions">
+                <a class="button" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+                <a class="button button-secondary" href="~/downloads/ognjen-drazic-cv-en.pdf" download="Ognjen-Drazic-CV-EN.pdf">
+                    Download CV <span class="download-format">(English PDF)</span>
+                </a>
+            </div>
         </div>
 
-        <div class="term" aria-hidden="true">
+        <div class="term" data-terminal-loop>
             <div class="bar">
-                <span class="term-controls"><i></i><i></i><i></i></span>
-                <span class="term-title">ognjen@@uia: ~ /dev/ttyACM0</span>
+                <span class="term-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="term-title" aria-hidden="true">ognjen@@uia: ~ /dev/ttyACM0</span>
+                <button class="terminal-toggle" type="button" aria-controls="terminal-log" aria-label="Pause terminal animation" hidden>Pause</button>
             </div>
-            <div class="term-body">
+            <div class="term-body" id="terminal-log" aria-hidden="true">
                 <p class="ln dim">*** Booting Zephyr OS build v4.x ***</p>
                 @foreach (var line in Model.BootLog)
                 {
@@ -57,9 +70,37 @@
         </div>
     </section>
 
+    <section id="experience" class="portfolio-section" aria-labelledby="experience-title">
+        <div class="section-heading">
+            <p class="kicker"><span class="section-index" aria-hidden="true">02 /</span> Experience</p>
+            <h2 id="experience-title">Work history</h2>
+        </div>
+        <div class="timeline-panel">
+            <p class="timeline-command" aria-hidden="true"><span>&gt;_</span> work_history --latest-first</p>
+            <ol class="timeline" role="list">
+                @foreach (var job in profile.WorkHistory)
+                {
+                    <li class="timeline-entry@(job.IsCurrent ? " timeline-entry-current" : "")">
+                        <p class="timeline-period">@job.Period</p>
+                        <div class="timeline-details">
+                            <div class="timeline-company">
+                                <span class="timeline-badge" aria-hidden="true">@job.Badge</span>
+                                <div>
+                                    <h3>@job.Role</h3>
+                                    <p class="timeline-employer">@job.Employer <span class="timeline-place">@job.Location</span></p>
+                                </div>
+                            </div>
+                            <p class="timeline-description">@job.Description</p>
+                        </div>
+                    </li>
+                }
+            </ol>
+        </div>
+    </section>
+
     <section id="about" class="portfolio-section about" aria-labelledby="about-title">
         <div class="section-heading">
-            <p class="kicker"><span class="section-index" aria-hidden="true">02 /</span> Profile</p>
+            <p class="kicker"><span class="section-index" aria-hidden="true">03 /</span> Profile</p>
             <h2 id="about-title">About me</h2>
             <p class="about-copy">@profile.About</p>
             <p class="location">@profile.Location</p>
@@ -75,3 +116,7 @@
         </div>
     </section>
 </div>
+
+@section Scripts {
+    <script src="~/js/terminal.js" asp-append-version="true" defer></script>
+}
