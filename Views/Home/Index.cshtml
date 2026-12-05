@@ -1,7 +1,21 @@
 @model HomeViewModel
 @{
     var profile = Model.Profile;
+    var homeUrl = new Uri(profile.SiteUrl);
+    var previewUrl = new Uri(homeUrl, "images/portfolio-preview.jpg");
     ViewData["Title"] = $"{profile.Name} · Computer Engineering Portfolio";
+}
+
+@section Head {
+    <link rel="canonical" href="@homeUrl" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@(ViewData["Title"])" />
+    <meta property="og:description" content="@profile.Description" />
+    <meta property="og:url" content="@homeUrl" />
+    <meta property="og:image" content="@previewUrl" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ognjen Drazic’s engineering portfolio, featuring FarmConnect and the PS2000 Interface" />
 }
 
 <div class="portfolio">
