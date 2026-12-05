@@ -443,7 +443,6 @@ a:focus-visible {
 .portfolio-section {
   border-top: 1px solid var(--line);
   padding-block: clamp(1.6rem, 4vw, 3.25rem);
-  scroll-margin-top: 1rem;
 }
 
 .section-index { margin-right: .2rem; }
