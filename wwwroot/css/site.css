@@ -153,8 +153,8 @@ a:focus-visible {
 .nav-toggle[aria-expanded="true"] .nav-toggle-icon::before { transform: translateY(3px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after { transform: translateY(-3px) rotate(-45deg); }
 
-#main-content,
-.portfolio-section { scroll-margin-top: var(--header-offset); }
+/* Account for the sticky header when the browser scrolls either focus or anchors into view. */
+html { scroll-padding-top: var(--header-offset); }
 
 .skip-link {
   position: absolute;
