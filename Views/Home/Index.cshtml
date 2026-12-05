@@ -1,6 +1,7 @@
 @model HomeViewModel
 @{
     var profile = Model.Profile;
+    var linkedIn = profile.Links.FirstOrDefault(link => string.Equals(link.Label, "LinkedIn", StringComparison.OrdinalIgnoreCase));
     var homeUrl = new Uri(profile.SiteUrl);
     var previewUrl = new Uri(homeUrl, "images/portfolio-preview.jpg");
     ViewData["Title"] = $"{profile.Name} · Computer Engineering Portfolio";
@@ -145,6 +146,17 @@
             </ul>
         </div>
     </section>
+
+    @if (!string.IsNullOrWhiteSpace(linkedIn?.Url))
+    {
+        <section class="contact-panel" aria-labelledby="contact-title">
+            <div>
+                <h2 id="contact-title">Get in touch</h2>
+                <p>Interested in working together? Say hello on LinkedIn.</p>
+            </div>
+            <a class="button button-secondary" href="@linkedIn.Url">Connect on LinkedIn <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
+        </section>
+    }
 </div>
 
 @section Scripts {
