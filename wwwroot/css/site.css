@@ -7,7 +7,6 @@
   --line: #d2d9cd;
   --green: #245b3e;
   --deep: #15211d;
-  --terminal-ink: #e2eae2;
   --terminal-muted: #a3b7ac;
   --terminal-green: #a2e9b3;
   --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
@@ -287,158 +286,59 @@ html { scroll-padding-top: var(--header-offset); }
   font-weight: 550;
 }
 
-.term {
+.tools-panel {
   min-width: 0;
-  overflow: hidden;
-  border: 1px solid #344c3e;
+  padding: clamp(.65rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--line);
   border-radius: .85rem;
-  background: var(--deep);
-  color: var(--terminal-ink);
-  box-shadow: 0 1rem 2.5rem #15211d2b;
-  font: .79rem / 1.7 var(--mono);
+  background: var(--surface);
 }
 
-.bar {
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.35rem, 1.1vw, .65rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-tile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: clamp(3.8rem, 8vw, 5.1rem);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--paper);
+}
+
+.tool-mark {
   display: flex;
   align-items: center;
-  gap: clamp(.45rem, 1.5vw, .85rem);
-  background: #1e3027;
-  border-bottom: 1px solid #344c3e;
-  padding: .3rem clamp(.65rem, 2vw, .9rem);
+  justify-content: center;
+  gap: clamp(.17rem, .55vw, .36rem);
 }
 
-.term-controls {
-  flex: none;
-  display: inline-flex;
-  gap: .32rem;
+.tool-mark img {
+  display: block;
+  width: clamp(1.75rem, 4.8vw, 2.55rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
 }
 
-.term-controls i {
-  width: .47rem;
-  height: .47rem;
-  border-radius: 50%;
-  background: #9bb5a5;
+.tool-tile-pair img { width: clamp(1.05rem, 2.6vw, 1.65rem); }
+.tool-mark-wide { width: 100%; min-height: 44px; }
+.tool-mark-wide img { width: min(88%, 3.45rem); aspect-ratio: 56 / 40; }
+
+.tool-word {
+  color: var(--green);
+  font: 700 clamp(.71rem, 1.65vw, .95rem) / 1.25 var(--sans);
 }
-
-.term-controls i:first-child { background: #e39379; }
-.term-controls i:nth-child(2) { background: #dfbb77; }
-.term-controls i:last-child { background: #83bf98; }
-
-.term-title {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--terminal-muted);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.terminal-toggle,
-.terminal-form button {
-  flex: none;
-  min-height: 2.75rem;
-  padding: .2rem .55rem;
-  border: 1px solid #50675a;
-  border-radius: .3rem;
-  background: transparent;
-  color: var(--terminal-ink);
-  font: inherit;
-  cursor: pointer;
-}
-
-.terminal-toggle { margin-left: auto; }
-
-.terminal-toggle:hover,
-.terminal-form button:hover { background: #263832; }
-
-.term :is(button, input):focus-visible {
-  outline: 2px solid var(--terminal-green);
-  outline-offset: 2px;
-}
-
-.term-body {
-  min-block-size: 12.6rem;
-  padding: .85rem clamp(.75rem, 2vw, 1rem) 1rem;
-}
-
-.terminal-shell {
-  display: grid;
-  align-content: end;
-  gap: .5rem;
-}
-
-.terminal-shell[hidden] { display: none; }
-
-.terminal-hint {
-  color: var(--terminal-muted);
-  overflow-wrap: anywhere;
-}
-
-.terminal-hint code {
-  color: var(--terminal-green);
-  font: inherit;
-}
-
-.terminal-output {
-  min-height: 3rem;
-  max-height: 7.5rem;
-  overflow: auto;
-  overscroll-behavior: contain;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-  scrollbar-color: var(--terminal-muted) var(--deep);
-}
-
-.terminal-output p + p { margin-top: .45rem; }
-
-.terminal-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .25rem .5rem;
-}
-
-.terminal-path {
-  grid-column: 1 / -1;
-  overflow-wrap: anywhere;
-}
-
-.terminal-form input {
-  width: 100%;
-  min-width: 0;
-  min-height: 2.75rem;
-  padding: .35rem .55rem;
-  border: 1px solid #50675a;
-  border-radius: .3rem;
-  background: #1e3027;
-  color: var(--terminal-ink);
-  font: 1rem / 1.35 var(--mono);
-}
-
-.terminal-form input::placeholder { color: var(--terminal-muted); }
-
-.term-body .is-pending { visibility: hidden; }
-
-.ln { overflow-wrap: anywhere; }
 
 .dim { color: var(--muted); }
-.ok { color: var(--green); }
-.acc { color: var(--green); }
-.warm { color: #764620; }
 .err { color: #a12722; }
-.term .dim { color: var(--terminal-muted); }
-.term .ok { color: var(--terminal-green); }
-.term .acc { color: #acd5eb; }
-.term .warm { color: #ffd19e; }
-
-.terminal-prompt { margin-top: .45rem; }
-
-.cur {
-  display: inline-block;
-  width: .48rem;
-  height: .85em;
-  background: var(--terminal-green);
-  vertical-align: -.06em;
-}
 
 .portfolio-section {
   border-top: 1px solid var(--line);
@@ -510,13 +410,7 @@ html { scroll-padding-top: var(--header-offset); }
 
 .project-rail .project { min-width: 0; }
 
-.project-rail .project.is-selected {
-  border-color: var(--green);
-  box-shadow: inset 0 0 0 1px var(--green);
-}
-
-.project,
-.toolkit {
+.project {
   border: 1px solid var(--line);
   border-radius: .6rem;
   background: var(--surface);
@@ -690,11 +584,6 @@ html { scroll-padding-top: var(--header-offset); }
   padding-bottom: 0;
 }
 
-.toolkit h3 {
-  margin-bottom: .65rem;
-  font: 650 .86rem / 1.4 var(--mono);
-}
-
 .location {
   margin-top: .7rem;
   color: var(--green);
@@ -707,14 +596,13 @@ html { scroll-padding-top: var(--header-offset); }
   align-items: center;
   justify-content: space-between;
   gap: .75rem 1.5rem;
-  margin-top: clamp(1.75rem, 4vw, 3rem);
   padding: clamp(1rem, 3vw, 1.5rem);
   border: 1px solid var(--line);
   border-radius: .6rem;
   background: var(--surface);
 }
 
-.contact-panel h2 {
+.contact-panel h3 {
   font-size: clamp(1.25rem, 2.5vw, 1.55rem);
   letter-spacing: -.025em;
 }
@@ -726,7 +614,7 @@ html { scroll-padding-top: var(--header-offset); }
 
 @media (max-width: 54rem) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
-  .term { width: min(100%, 38rem); }
+  .tools-panel { width: min(100%, 38rem); }
 }
 
 @media (min-width: 58rem) {
@@ -816,7 +704,7 @@ html { scroll-padding-top: var(--header-offset); }
   .nav-toggle-icon::after { transition: transform .18s var(--ease-out); }
 
   .intro { animation: arrive .5s var(--ease-out) both; }
-  .hero .term { animation: arrive .5s .09s var(--ease-out) both; }
+  .hero .tools-panel { animation: arrive .5s .09s var(--ease-out) both; }
 
   @keyframes arrive {
     from { opacity: .82; transform: translateY(.45rem); }
