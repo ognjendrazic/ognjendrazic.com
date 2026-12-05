@@ -1,6 +1,6 @@
-@model HomeViewModel
+@model Profile
 @{
-    var profile = Model.Profile;
+    var profile = Model;
     var linkedIn = profile.Links.FirstOrDefault(link => string.Equals(link.Label, "LinkedIn", StringComparison.OrdinalIgnoreCase));
     var homeUrl = new Uri(profile.SiteUrl);
     var previewUrl = new Uri(homeUrl, "images/portfolio-preview.jpg");
@@ -41,30 +41,33 @@
             </div>
         </div>
 
-        <section class="term" data-terminal aria-label="Project terminal">
-            <div class="bar">
-                <span class="term-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="term-title">ognjen@@uia: ~ /dev/ttyACM0</span>
-                <button class="terminal-toggle" type="button" data-terminal-boot-control hidden>Skip boot</button>
-            </div>
-            <div class="term-body" data-terminal-boot aria-hidden="true">
-                <p class="ln dim">*** Booting Zephyr OS build v4.x ***</p>
-                @foreach (var line in Model.BootLog)
+        <section class="tools-panel" aria-label="Tools I use">
+            <ul class="tool-grid" role="list">
+                @foreach (var tool in profile.Tools)
                 {
-                    <partial name="_LogLine" model="line" />
+                    <li class="tool-tile@(tool.Icons.Count > 1 ? " tool-tile-pair" : "")" title="@tool.Name">
+                        @if (!string.IsNullOrWhiteSpace(tool.Url) && tool.Icons.Count == 1)
+                        {
+                            <a class="tool-mark tool-mark-wide" href="@tool.Url" aria-label="@tool.Name">
+                                <img src="@Url.Content($"~/images/tools/{tool.Icons[0]}")" alt="" width="56" height="40" />
+                            </a>
+                        }
+                        else if (tool.Icons.Count == 0)
+                        {
+                            <span class="tool-word">@tool.Name</span>
+                        }
+                        else
+                        {
+                            <span class="tool-mark" role="img" aria-label="@tool.Name">
+                                @foreach (var icon in tool.Icons)
+                                {
+                                    <img src="@Url.Content($"~/images/tools/{icon}")" alt="" width="42" height="42" />
+                                }
+                            </span>
+                        }
+                    </li>
                 }
-                <p class="ln terminal-prompt"><span class="ok">uart:~$</span> <span class="cur"></span></p>
-            </div>
-            <div class="term-body terminal-shell" data-terminal-shell hidden>
-                <p class="terminal-hint" id="terminal-hint">Explore selected work with <code>ls</code>, <code>cd farmconnect</code> or <code>cd ..</code>.</p>
-                <div class="terminal-output" data-terminal-output role="log" aria-label="Project terminal output"></div>
-                <form class="terminal-form" data-terminal-form>
-                    <span class="ok terminal-path" aria-hidden="true" data-terminal-path>~/projects $</span>
-                    <input type="text" aria-label="Project command" aria-describedby="terminal-hint" maxlength="100"
-                           autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ls" enterkeyhint="go" />
-                    <button type="submit">Run</button>
-                </form>
-            </div>
+            </ul>
         </section>
     </section>
 
@@ -136,30 +139,19 @@
             <p class="about-copy">@profile.About</p>
             <p class="location">@profile.Location</p>
         </div>
-        <div class="toolkit">
-            <h3>Tools I use</h3>
-            <ul class="tags">
-                @foreach (var item in profile.Stack)
-                {
-                    <li>@item</li>
-                }
-            </ul>
-        </div>
+        @if (!string.IsNullOrWhiteSpace(linkedIn?.Url))
+        {
+            <section class="contact-panel" aria-labelledby="contact-title">
+                <div>
+                    <h3 id="contact-title">Get in touch</h3>
+                    <p>Interested in working together? Say hello on LinkedIn.</p>
+                </div>
+                <a class="button button-secondary" href="@linkedIn.Url">Connect on LinkedIn <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
+            </section>
+        }
     </section>
-
-    @if (!string.IsNullOrWhiteSpace(linkedIn?.Url))
-    {
-        <section class="contact-panel" aria-labelledby="contact-title">
-            <div>
-                <h2 id="contact-title">Get in touch</h2>
-                <p>Interested in working together? Say hello on LinkedIn.</p>
-            </div>
-            <a class="button button-secondary" href="@linkedIn.Url">Connect on LinkedIn <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
-        </section>
-    }
 </div>
 
 @section Scripts {
     <script src="~/js/projects.js" asp-append-version="true" defer></script>
-    <script src="~/js/terminal.js" asp-append-version="true" defer></script>
 }

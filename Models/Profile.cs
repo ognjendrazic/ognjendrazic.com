@@ -15,9 +15,15 @@ public class Profile
     public string About { get; set; } = "";
     public List<ProfileProject> Projects { get; set; } = [];
     public List<ProfileJob> WorkHistory { get; set; } = [];
-    public List<string> Stack { get; set; } = [];
-    public List<string> Interests { get; set; } = [];
+    public List<ProfileTool> Tools { get; set; } = [];
     public List<ProfileLink> Links { get; set; } = [];
+}
+
+public class ProfileTool
+{
+    public string Name { get; set; } = "";
+    public List<string> Icons { get; set; } = [];
+    public string? Url { get; set; }
 }
 
 public class ProfileLink

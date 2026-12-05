@@ -110,19 +110,39 @@ test('mobile menu navigates to Work and arrows can reach the last card', async t
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
 });
 
-test('terminal, public contact link, CV and 404 work without external services', async t => {
-  const page = await openPage(t, { width: 1440, height: 900 });
-  const input = page.getByRole('textbox', { name: 'Project command' });
-  const output = page.getByRole('log', { name: 'Project terminal output' });
-  await input.fill('ls');
-  await input.press('Enter');
-  assert.match(await output.textContent(), /FarmConnect/);
-  assert.match(await output.textContent(), /PS2000 Interface/);
-  await input.fill('cd farmconnect');
-  await input.press('Enter');
-  assert.equal(await output.locator('p').last().textContent(), 'FarmConnect');
-  assert.equal(await page.getByRole('link', { name: 'Connect on LinkedIn' }).getAttribute('href'), linkedIn);
+test('hero tool grid and the contact box stay usable across screen sizes', async t => {
+  for (const width of [320, 768, 1440]) {
+    const page = await openPage(t, { width, height: 900 }, width < 689);
+    const tools = page.getByRole('region', { name: 'Tools I use' });
+    assert.equal(await tools.count(), 1);
+    assert.equal(await tools.getByRole('listitem').count(), 8);
+    assert.equal(await page.getByRole('region', { name: 'Project terminal' }).count(), 0);
+    assert.equal(await tools.locator('img').count(), 9);
+    await tools.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+    assert.equal(await tools.getByRole('link', { name: 'Zephyr RTOS' }).getAttribute('href'), 'https://zephyrproject.org/');
+    const contact = page.getByRole('region', { name: 'Get in touch' });
+    assert.equal(await contact.getByRole('link', { name: 'Connect on LinkedIn' }).getAttribute('href'), linkedIn);
+    const layout = await page.evaluate(() => {
+      const intro = document.querySelector('.intro').getBoundingClientRect();
+      const tools = document.querySelector('.tools-panel').getBoundingClientRect();
+      const about = document.querySelector('#about .section-heading').getBoundingClientRect();
+      const contact = document.querySelector('.contact-panel').getBoundingClientRect();
+      return {
+        noOverflow: document.documentElement.scrollWidth === innerWidth,
+        toolsAside: tools.left >= intro.right,
+        toolsBelow: tools.top >= intro.bottom,
+        contactAside: contact.left >= about.right,
+        contactBelow: contact.top >= about.bottom,
+      };
+    });
+    assert.ok(layout.noOverflow);
+    assert.ok(width >= 865 ? layout.toolsAside : layout.toolsBelow);
+    assert.ok(width > 688 ? layout.contactAside : layout.contactBelow);
+  }
+});
 
+test('CV and 404 work without external services', async t => {
+  const page = await openPage(t, { width: 1440, height: 900 });
   const cv = await page.request.get(new URL(await page.getByRole('link', { name: /Download CV/ }).getAttribute('href'), origin).href);
   assert.equal(cv.status(), 200);
   assert.match(cv.headers()['content-type'], /^application\/pdf/);

@@ -37,10 +37,5 @@ if (rail && controls) {
     next.addEventListener('click', () => move(1));
     rail.addEventListener('scroll', updateControls, { passive: true });
     new ResizeObserver(updateControls).observe(rail);
-    document.addEventListener('portfolio:select-project', event => {
-        const current = event.detail;
-        cards.forEach(card => card.classList.toggle('is-selected', card === current));
-        if (maxScroll() > 2) scrollTo(current ? cardPosition(current) : 0, false);
-    });
     updateControls();
 }
