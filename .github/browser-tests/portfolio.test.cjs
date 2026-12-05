@@ -110,14 +110,17 @@ test('mobile menu navigates to Work and arrows can reach the last card', async t
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
 });
 
-test('hero tool grid and the contact box stay usable across screen sizes', async t => {
-  for (const width of [320, 768, 1440]) {
+test('scattered hero logos and the contact box stay usable across screen sizes', async t => {
+  for (const width of [320, 390, 768, 880, 1024, 1440]) {
     const page = await openPage(t, { width, height: 900 }, width < 689);
     const tools = page.getByRole('region', { name: 'Tools I use' });
     assert.equal(await tools.count(), 1);
-    assert.equal(await tools.getByRole('listitem').count(), 8);
+    assert.equal(await tools.getByRole('listitem').count(), 11);
+    for (const name of ['JavaScript', 'TypeScript', 'C', 'C++', 'C#', 'React Native']) {
+      assert.equal(await tools.getByRole('img', { name, exact: true }).count(), 1);
+    }
     assert.equal(await page.getByRole('region', { name: 'Project terminal' }).count(), 0);
-    assert.equal(await tools.locator('img').count(), 9);
+    assert.equal(await tools.locator('img').count(), 10);
     await tools.locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
     assert.equal(await tools.getByRole('link', { name: 'Zephyr RTOS' }).getAttribute('href'), 'https://zephyrproject.org/');
     const contact = page.getByRole('region', { name: 'Get in touch' });
@@ -125,17 +128,34 @@ test('hero tool grid and the contact box stay usable across screen sizes', async
     const layout = await page.evaluate(() => {
       const intro = document.querySelector('.intro').getBoundingClientRect();
       const tools = document.querySelector('.tools-panel').getBoundingClientRect();
+      const items = Array.from(document.querySelectorAll('.tool-item'));
+      const marks = items.map(item => item.getBoundingClientRect());
+      const isGrid = getComputedStyle(document.querySelector('.tool-scatter')).display === 'grid';
+      const tilted = items.some(item => getComputedStyle(item).transform.split(',').length === 6
+        && Math.abs(Number(getComputedStyle(item).transform.split(',')[1])) > .01);
+      const unboxed = [document.querySelector('.tools-panel'), ...items].every(element => {
+        const style = getComputedStyle(element);
+        return style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.borderTopWidth === '0px';
+      });
+      const fit = marks.every(mark => mark.left >= tools.left && mark.right <= tools.right
+        && mark.top >= tools.top && mark.bottom <= tools.bottom);
+      const overlap = marks.some((mark, index) => marks.slice(index + 1).some(other =>
+        mark.left < other.right && mark.right > other.left && mark.top < other.bottom && mark.bottom > other.top));
       const about = document.querySelector('#about .section-heading').getBoundingClientRect();
       const contact = document.querySelector('.contact-panel').getBoundingClientRect();
       return {
         noOverflow: document.documentElement.scrollWidth === innerWidth,
+        unboxed, fit, overlap, isGrid, tilted,
         toolsAside: tools.left >= intro.right,
         toolsBelow: tools.top >= intro.bottom,
         contactAside: contact.left >= about.right,
         contactBelow: contact.top >= about.bottom,
       };
     });
-    assert.ok(layout.noOverflow);
+    assert.ok(layout.noOverflow, `Horizontal overflow at ${width}px`);
+    assert.ok(layout.unboxed && layout.fit && !layout.overlap, `Logo layout at ${width}px: ${JSON.stringify(layout)}`);
+    assert.equal(layout.isGrid, width <= 688);
+    assert.equal(layout.tilted, width > 688);
     assert.ok(width >= 865 ? layout.toolsAside : layout.toolsBelow);
     assert.ok(width > 688 ? layout.contactAside : layout.contactBelow);
   }

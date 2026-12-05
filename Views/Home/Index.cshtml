@@ -42,10 +42,10 @@
         </div>
 
         <section class="tools-panel" aria-label="Tools I use">
-            <ul class="tool-grid" role="list">
+            <ul class="tool-scatter" role="list">
                 @foreach (var tool in profile.Tools)
                 {
-                    <li class="tool-tile@(tool.Icons.Count > 1 ? " tool-tile-pair" : "")" title="@tool.Name">
+                    <li class="tool-item" title="@tool.Name">
                         @if (!string.IsNullOrWhiteSpace(tool.Url) && tool.Icons.Count == 1)
                         {
                             <a class="tool-mark tool-mark-wide" href="@tool.Url" aria-label="@tool.Name">

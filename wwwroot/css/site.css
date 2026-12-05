@@ -288,53 +288,56 @@ html { scroll-padding-top: var(--header-offset); }
 
 .tools-panel {
   min-width: 0;
-  padding: clamp(.65rem, 2.4vw, 1.5rem);
-  border: 1px solid var(--line);
-  border-radius: .85rem;
-  background: var(--surface);
+  container-type: inline-size;
 }
 
-.tool-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(.35rem, 1.1vw, .65rem);
+.tool-scatter {
+  position: relative;
+  min-height: clamp(11rem, 57cqi, 19rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.tool-tile {
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  min-height: clamp(3.8rem, 8vw, 5.1rem);
-  border: 1px solid var(--line);
-  border-radius: .55rem;
-  background: var(--paper);
+.tool-item {
+  position: absolute;
+  inset: var(--y, 50%) auto auto var(--x, 50%);
+  transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
 }
+
+/* Three loose rows with asymmetric spacing; percentages keep the grouping at each width. */
+.tool-item:nth-child(1) { --x: 13%; --y: 20%; --tilt: -13deg; }
+.tool-item:nth-child(2) { --x: 37%; --y: 16%; --tilt: 10deg; }
+.tool-item:nth-child(3) { --x: 62%; --y: 22%; }
+.tool-item:nth-child(4) { --x: 88%; --y: 16%; --tilt: -10deg; }
+.tool-item:nth-child(5) { --x: 22%; --y: 49%; }
+.tool-item:nth-child(6) { --x: 50%; --y: 50%; --mark-size: 17cqi; }
+.tool-item:nth-child(7) { --x: 79%; --y: 47%; }
+.tool-item:nth-child(8) { --x: 12%; --y: 81%; --tilt: -10deg; }
+.tool-item:nth-child(9) { --x: 36%; --y: 84%; --tilt: 12deg; }
+.tool-item:nth-child(10) { --x: 62%; --y: 79%; }
+.tool-item:nth-child(11) { --x: 88%; --y: 83%; }
 
 .tool-mark {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(.17rem, .55vw, .36rem);
 }
 
 .tool-mark img {
   display: block;
-  width: clamp(1.75rem, 4.8vw, 2.55rem);
+  width: clamp(1.85rem, var(--mark-size, 12cqi), 4.4rem);
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
 }
 
-.tool-tile-pair img { width: clamp(1.05rem, 2.6vw, 1.65rem); }
-.tool-mark-wide { width: 100%; min-height: 44px; }
-.tool-mark-wide img { width: min(88%, 3.45rem); aspect-ratio: 56 / 40; }
+.tool-mark-wide { min-width: 44px; min-height: 44px; }
+.tool-mark-wide img { width: clamp(2.75rem, 14cqi, 4.25rem); aspect-ratio: 56 / 40; }
 
 .tool-word {
   color: var(--green);
-  font: 700 clamp(.71rem, 1.65vw, .95rem) / 1.25 var(--sans);
+  font: 700 clamp(.8rem, 3.8cqi, 1.12rem) / 1.25 var(--sans);
 }
 
 .dim { color: var(--muted); }
@@ -622,6 +625,26 @@ html { scroll-padding-top: var(--header-offset); }
 }
 
 @media (max-width: 43rem) {
+  .tool-scatter {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: .65rem 0;
+    min-height: 0;
+  }
+
+  .tool-item {
+    position: static;
+    display: grid;
+    grid-column: span 2;
+    place-items: center;
+    min-height: clamp(3.1rem, 13cqi, 4.3rem);
+    transform: none;
+  }
+
+  .tool-item:nth-child(9) { grid-column: 2 / span 2; }
+  .tool-item:nth-child(10) { grid-column: 4 / span 2; }
+  .tool-item:nth-child(11) { grid-column: 6 / span 2; }
+
   .project-rail {
     grid-template-columns: none;
     grid-auto-flow: column;

@@ -31,6 +31,8 @@ On Linux, add `--with-deps` to the browser install command if Chromium’s OS de
 
 ## Tool artwork
 
-- C, C++, JavaScript, TypeScript, React, and the Tux rendering are from [Simple Icons](https://github.com/simple-icons/simple-icons) ([asset terms](https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md)). Tux is by Larry Ewing, created with GIMP.
-- The .NET logo is from the [.NET brand repository](https://github.com/dotnet/brand), Python from the [Python Software Foundation](https://www.python.org/community/logos/), and Zephyr from the [Zephyr Project](https://zephyrproject.org/branding/). Zephyr® is a trademark of The Linux Foundation; its logo links to the official project.
-- Docker is identified by name. The marks identify technologies used; they do not imply affiliation or endorsement.
+- C, C++, and the Tux rendering are from [Simple Icons](https://github.com/simple-icons/simple-icons) ([asset terms](https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md)). Tux is by Larry Ewing, created with GIMP.
+- JavaScript uses the [JS community mark](https://github.com/voodootikigod/logo.js); TypeScript uses the blue mark from its [official asset pack](https://www.typescriptlang.org/branding/).
+- The React Native mark is the [header artwork from the official site](https://reactnative.dev/img/header_logo.svg).
+- The .NET and [C#](https://github.com/dotnet/brand/blob/main/logo/language-icons/csharp-72.svg) logos are from the [.NET brand repository](https://github.com/dotnet/brand), Python from the [Python Software Foundation](https://www.python.org/community/logos/), and Zephyr from the [Zephyr Project](https://zephyrproject.org/branding/). Zephyr® is a trademark of The Linux Foundation; its logo links to the official project.
+- Docker is identified by name under its [trademark guidelines](https://www.docker.com/legal/trademark-guidelines/). The marks identify technologies used; they do not imply affiliation or endorsement.
