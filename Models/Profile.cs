@@ -9,6 +9,7 @@ public class Profile
     public string Name { get; set; } = "";
     public string Role { get; set; } = "";
     public string Location { get; set; } = "";
+    public string SiteUrl { get; set; } = "https://ognjendrazic.com/";
     public string Description { get; set; } = "";
     public string Intro { get; set; } = "";
     public string About { get; set; } = "";

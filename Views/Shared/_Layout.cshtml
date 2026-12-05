@@ -11,6 +11,7 @@
     <meta name="description" content="@profile.Description" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315211d'/><text x='6' y='22' font-family='monospace' font-size='16' fill='%23a2e9b3'>&gt;_</text></svg>" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
