@@ -501,22 +501,14 @@ a:focus-visible {
 .project-rail {
   --project-gap: clamp(.75rem, 2vw, 1.3rem);
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - var(--project-gap)) / 2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--project-gap);
-  margin: 1rem -.25rem 0;
-  padding: .25rem .25rem .55rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
   list-style: none;
-  overflow-x: auto;
-  scroll-padding-inline: .25rem;
-  scroll-snap-type: x mandatory;
-  scrollbar-color: var(--green) var(--paper);
 }
 
-.project-rail .project {
-  min-width: 0;
-  scroll-snap-align: start;
-}
+.project-rail .project { min-width: 0; }
 
 .project-rail .project.is-selected {
   border-color: var(--green);
@@ -714,8 +706,24 @@ a:focus-visible {
   .term { width: min(100%, 38rem); }
 }
 
+@media (min-width: 58rem) {
+  .project-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (max-width: 43rem) {
-  .project-rail { grid-auto-columns: 87%; }
+  .project-rail {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 87%;
+    margin: 1rem -.25rem 0;
+    padding: .25rem .25rem .55rem;
+    overflow-x: auto;
+    scroll-padding-inline: .25rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--green) var(--paper);
+  }
+
+  .project-rail .project { scroll-snap-align: start; }
   .about { grid-template-columns: minmax(0, 1fr); }
 }
 

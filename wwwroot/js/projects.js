@@ -26,7 +26,9 @@ if (rail && controls) {
     }
 
     function updateControls() {
-        controls.hidden = maxScroll() <= 2;
+        const scrollable = maxScroll() > 2;
+        controls.hidden = !scrollable;
+        rail.tabIndex = scrollable ? 0 : -1;
         previous.setAttribute('aria-disabled', String(rail.scrollLeft <= 2));
         next.setAttribute('aria-disabled', String(rail.scrollLeft >= maxScroll() - 2));
     }
@@ -38,7 +40,7 @@ if (rail && controls) {
     document.addEventListener('portfolio:select-project', event => {
         const current = event.detail;
         cards.forEach(card => card.classList.toggle('is-selected', card === current));
-        scrollTo(current ? cardPosition(current) : 0, false);
+        if (maxScroll() > 2) scrollTo(current ? cardPosition(current) : 0, false);
     });
     updateControls();
 }
