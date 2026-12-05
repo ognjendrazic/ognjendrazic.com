@@ -9,6 +9,7 @@ public class Profile
     public string Name { get; set; } = "";
     public string Role { get; set; } = "";
     public string Location { get; set; } = "";
+    public string SiteUrl { get; set; } = "https://ognjendrazic.com/";
     public string Description { get; set; } = "";
     public string Intro { get; set; } = "";
     public string About { get; set; } = "";
@@ -28,6 +29,7 @@ public class ProfileLink
 public class ProfileProject
 {
     public string Name { get; set; } = "";
+    public string Slug { get; set; } = "";
     public string Category { get; set; } = "";
     public string Description { get; set; } = "";
     public string Url { get; set; } = "";

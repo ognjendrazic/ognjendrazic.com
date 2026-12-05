@@ -1,7 +1,22 @@
 @model HomeViewModel
 @{
     var profile = Model.Profile;
+    var linkedIn = profile.Links.FirstOrDefault(link => string.Equals(link.Label, "LinkedIn", StringComparison.OrdinalIgnoreCase));
+    var homeUrl = new Uri(profile.SiteUrl);
+    var previewUrl = new Uri(homeUrl, "images/portfolio-preview.jpg");
     ViewData["Title"] = $"{profile.Name} · Computer Engineering Portfolio";
+}
+
+@section Head {
+    <link rel="canonical" href="@homeUrl" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@(ViewData["Title"])" />
+    <meta property="og:description" content="@profile.Description" />
+    <meta property="og:url" content="@homeUrl" />
+    <meta property="og:image" content="@previewUrl" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ognjen Drazic’s engineering portfolio, featuring FarmConnect and the PS2000 Interface" />
 }
 
 <div class="portfolio">
@@ -26,13 +41,13 @@
             </div>
         </div>
 
-        <div class="term" data-terminal-loop>
+        <section class="term" data-terminal aria-label="Project terminal">
             <div class="bar">
                 <span class="term-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="term-title" aria-hidden="true">ognjen@@uia: ~ /dev/ttyACM0</span>
-                <button class="terminal-toggle" type="button" aria-controls="terminal-log" aria-label="Pause terminal animation" hidden>Pause</button>
+                <span class="term-title">ognjen@@uia: ~ /dev/ttyACM0</span>
+                <button class="terminal-toggle" type="button" data-terminal-boot-control hidden>Skip boot</button>
             </div>
-            <div class="term-body" id="terminal-log" aria-hidden="true">
+            <div class="term-body" data-terminal-boot aria-hidden="true">
                 <p class="ln dim">*** Booting Zephyr OS build v4.x ***</p>
                 @foreach (var line in Model.BootLog)
                 {
@@ -40,18 +55,34 @@
                 }
                 <p class="ln terminal-prompt"><span class="ok">uart:~$</span> <span class="cur"></span></p>
             </div>
-        </div>
+            <div class="term-body terminal-shell" data-terminal-shell hidden>
+                <p class="terminal-hint" id="terminal-hint">Explore selected work with <code>ls</code>, <code>cd farmconnect</code> or <code>cd ..</code>.</p>
+                <div class="terminal-output" data-terminal-output role="log" aria-label="Project terminal output"></div>
+                <form class="terminal-form" data-terminal-form>
+                    <span class="ok terminal-path" aria-hidden="true" data-terminal-path>~/projects $</span>
+                    <input type="text" aria-label="Project command" aria-describedby="terminal-hint" maxlength="100"
+                           autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ls" enterkeyhint="go" />
+                    <button type="submit">Run</button>
+                </form>
+            </div>
+        </section>
     </section>
 
     <section id="work" class="portfolio-section" aria-labelledby="work-title">
-        <div class="section-heading">
-            <p class="kicker"><span class="section-index" aria-hidden="true">01 /</span> Projects</p>
-            <h2 id="work-title">Selected work</h2>
+        <div class="work-heading">
+            <div class="section-heading">
+                <p class="kicker"><span class="section-index" aria-hidden="true">01 /</span> Projects</p>
+                <h2 id="work-title">Selected work</h2>
+            </div>
+            <div class="project-controls" data-project-controls hidden>
+                <button type="button" data-project-prev aria-controls="project-rail" aria-label="Previous project">←</button>
+                <button type="button" data-project-next aria-controls="project-rail" aria-label="Next project">→</button>
+            </div>
         </div>
-        <div class="project-grid">
+        <ul class="project-rail" id="project-rail" data-project-rail tabindex="0" aria-label="Selected project cards" role="list">
             @foreach (var project in profile.Projects)
             {
-                <article class="project">
+                <li class="project" data-project="@project.Slug" data-project-name="@project.Name">
                     <p class="kicker project-category">@project.Category</p>
                     <h3>@project.Name</h3>
                     <p class="project-description">@project.Description</p>
@@ -65,9 +96,9 @@
                     {
                         <a class="project-link" href="@project.Url">View @project.Name on GitHub <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
                     }
-                </article>
+                </li>
             }
-        </div>
+        </ul>
     </section>
 
     <section id="experience" class="portfolio-section" aria-labelledby="experience-title">
@@ -115,8 +146,20 @@
             </ul>
         </div>
     </section>
+
+    @if (!string.IsNullOrWhiteSpace(linkedIn?.Url))
+    {
+        <section class="contact-panel" aria-labelledby="contact-title">
+            <div>
+                <h2 id="contact-title">Get in touch</h2>
+                <p>Interested in working together? Say hello on LinkedIn.</p>
+            </div>
+            <a class="button button-secondary" href="@linkedIn.Url">Connect on LinkedIn <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
+        </section>
+    }
 </div>
 
 @section Scripts {
+    <script src="~/js/projects.js" asp-append-version="true" defer></script>
     <script src="~/js/terminal.js" asp-append-version="true" defer></script>
 }

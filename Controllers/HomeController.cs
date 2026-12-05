@@ -11,6 +11,12 @@ public class HomeController(IOptions<Profile> profileOptions) : Controller
 
     public IActionResult Index()
     {
+        // The default MVC route also exposes this page at /Home and /Home/Index.
+        if (Request.Path.HasValue && Request.Path != "/")
+        {
+            return RedirectPermanent(Url.Content("~/"));
+        }
+
         var entries = new List<(string Level, string Label, string Value, bool IsQuoted)>
         {
             ("inf", "user: name", profile.Name, true),

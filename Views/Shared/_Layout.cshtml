@@ -11,19 +11,29 @@
     <meta name="description" content="@profile.Description" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315211d'/><text x='6' y='22' font-family='monospace' font-size='16' fill='%23a2e9b3'>&gt;_</text></svg>" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
+    <header class="site-header" data-site-header>
         <div class="wrap header-inner">
             <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark" aria-hidden="true">&gt;_</span> <span>@profile.Name</span></a>
-            <nav aria-label="Main">
-                <a asp-controller="Home" asp-action="Index" asp-fragment="work">Work</a>
-                <a asp-controller="Home" asp-action="Index" asp-fragment="about">About</a>
-                @foreach (var link in profile.Links)
-                {
-                    <a href="@link.Url">@link.Label <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
-                }
+            <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>
+                <span class="nav-toggle-icon" aria-hidden="true"></span>
+                Menu
+            </button>
+            <nav id="main-navigation" aria-label="Main">
+                <div class="nav-sections">
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="work" data-section-link="work">Work</a>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="experience" data-section-link="experience">Experience</a>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="about" data-section-link="about">About</a>
+                </div>
+                <div class="nav-profiles">
+                    @foreach (var link in profile.Links)
+                    {
+                        <a href="@link.Url">@link.Label <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
+                    }
+                </div>
             </nav>
         </div>
     </header>
@@ -36,6 +46,7 @@
         <span>&copy; @DateTime.Now.Year @profile.Name</span>
     </footer>
 
+    <script src="~/js/navigation.js" asp-append-version="true" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
