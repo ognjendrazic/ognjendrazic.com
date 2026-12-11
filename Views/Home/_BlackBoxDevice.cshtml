@@ -1,0 +1,42 @@
+@*
+    The BlackBox's 240 x 135 TFT, cycling through its three pages (Main, Records,
+    Connections) like a BOOT press would. The values are example readings, not live data.
+*@
+<div class="device" role="img" aria-label="The BlackBox's screen showing 26.1 °C, 26.6 % humidity, movement Still and recording on, then the latest record and the connection status.">
+    <div class="tft" aria-hidden="true">
+        <div class="tft-status">
+            <span><b class="tft-dot tft-dot-on"></b>Wi-Fi</span>
+            <span><b class="tft-dot"></b>BT off</span>
+            <span class="tft-clock">14:32 UTC</span>
+        </div>
+
+        <div class="tft-page tft-page-1">
+            <div class="tft-readings">
+                <p><strong>26.1</strong> °C</p>
+                <p><strong>26.6</strong> %</p>
+            </div>
+            <p class="tft-row">Movement <span class="tft-value">Still</span></p>
+            <p class="tft-row">Recording <span class="tft-value"><span class="tft-rec"></span>On</span></p>
+        </div>
+
+        <div class="tft-page tft-page-2">
+            <p class="tft-row">Records <span class="tft-value">3 stored, 0 lost</span></p>
+            <p class="tft-row">Latest <span class="tft-value">#14 · 14:31</span></p>
+            <p class="tft-big tft-warm">Light</p>
+            <p class="tft-row">Lasted <span class="tft-value">3.4 s</span></p>
+        </div>
+
+        <div class="tft-page tft-page-3">
+            <p class="tft-row">MQTT <span class="tft-value tft-ok">AWS IoT, connected</span></p>
+            <p class="tft-row">AHT20 <span class="tft-value tft-ok">ok</span></p>
+            <p class="tft-row">LSM6DSOX <span class="tft-value tft-ok">ok</span></p>
+            <p class="tft-row">Firmware <span class="tft-value">1.0.0</span></p>
+        </div>
+
+        <span class="tft-page-number">
+            <span class="tft-page-1">1/3</span>
+            <span class="tft-page-2">2/3</span>
+            <span class="tft-page-3">3/3</span>
+        </span>
+    </div>
+</div>
