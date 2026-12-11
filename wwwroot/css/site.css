@@ -65,7 +65,7 @@ a:focus-visible {
 .header-inner {
   min-height: 4.5rem;
   justify-content: space-between;
-  gap: .5rem 1.5rem;
+  gap: .5rem clamp(.65rem, 2vw, 1.5rem);
   flex-wrap: wrap;
   padding-block: .45rem;
 }
@@ -79,14 +79,12 @@ a:focus-visible {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 2rem;
   height: 2rem;
-  border-radius: .35rem;
-  background: var(--deep);
-  color: var(--terminal-green);
-  font: 700 .9rem / 1 var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .site-header nav { gap: clamp(.55rem, 1.8vw, 1.45rem); }
@@ -110,7 +108,7 @@ a:focus-visible {
   align-items: center;
   gap: .35rem;
   min-height: 2.75rem;
-  padding-inline: .7rem;
+  padding-inline: clamp(.45rem, 1.1vw, .7rem);
   border-radius: .47rem;
   color: var(--ink);
   text-decoration: none;
@@ -287,8 +285,162 @@ html { scroll-padding-top: var(--header-offset); }
   font-weight: 550;
 }
 
-.term {
+/* Main project card in the hero */
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: .95rem;
   min-width: 0;
+  padding: clamp(1.1rem, 2.5vw, 1.45rem);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 .6rem 1.8rem #15211d12;
+}
+
+.feature-card h2 {
+  margin-top: .3rem;
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-weight: 740;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+
+.feature-tagline {
+  margin-top: .3rem;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.feature-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.feature-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.25rem;
+  color: var(--green);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+/* BlackBox 240 x 135 TFT display */
+
+.device {
+  /* Text on the screen is sized from its width, so it scales like the real display. */
+  container-type: inline-size;
+}
+
+.tft {
+  position: relative;
+  aspect-ratio: 240 / 135;
+  overflow: hidden;
+  border: .35rem solid var(--deep);
+  border-radius: .5rem;
+  background: #0b120f;
+  color: var(--terminal-ink);
+  box-shadow: 0 .35rem 1rem #15211d24;
+  font: 4.1cqi / 1.35 var(--mono);
+}
+
+.tft p { margin: 0; }
+
+.tft-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5em;
+  height: 15%;
+  padding-inline: .6em;
+  border-bottom: 1px solid #26342d;
+  color: var(--terminal-muted);
+  font-size: .78em;
+}
+
+.tft-dot {
+  display: inline-block;
+  width: .55em;
+  height: .55em;
+  margin-right: .35em;
+  border-radius: 50%;
+  background: #55625b;
+}
+
+.tft-dot-on { background: var(--terminal-green); }
+
+.tft-page {
+  position: absolute;
+  inset: 18% .7em 8% .7em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .2em;
+}
+
+.tft-readings {
+  display: flex;
+  gap: 1.2em;
+  color: var(--terminal-muted);
+}
+
+.tft-readings strong,
+.tft-big {
+  color: #fff;
+  font-size: 2.1em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.tft-big { font-size: 1.7em; }
+
+.tft-row {
+  display: flex;
+  justify-content: space-between;
+  gap: .6em;
+  color: var(--terminal-muted);
+}
+
+.tft-value { color: #fff; }
+.tft-ok { color: var(--terminal-green); }
+.tft-warm { color: #ffbf47; }
+
+.tft-rec {
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  margin-right: .3em;
+  border-radius: 50%;
+  background: #f0685a;
+  vertical-align: -.05em;
+}
+
+.tft-page-number {
+  position: absolute;
+  right: .6em;
+  bottom: .3em;
+  color: #6f8077;
+  font-size: .7em;
+}
+
+.tft-page-number span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+/* Without animation (or with reduced motion) only the Main page is shown. */
+.tft-page-2, .tft-page-3 { opacity: 0; }
+
+/* USB serial console in the main project section */
+
+.term {
   overflow: hidden;
   border: 1px solid #344c3e;
   border-radius: .85rem;
@@ -301,10 +453,10 @@ html { scroll-padding-top: var(--header-offset); }
 .bar {
   display: flex;
   align-items: center;
-  gap: clamp(.45rem, 1.5vw, .85rem);
+  gap: .85rem;
   background: #1e3027;
   border-bottom: 1px solid #344c3e;
-  padding: .3rem clamp(.65rem, 2vw, .9rem);
+  padding: .7rem .9rem;
 }
 
 .term-controls {
@@ -325,18 +477,14 @@ html { scroll-padding-top: var(--header-offset); }
 .term-controls i:last-child { background: #83bf98; }
 
 .term-title {
-  min-width: 0;
-  overflow: hidden;
   color: var(--terminal-muted);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
-.terminal-toggle,
-.terminal-form button {
+.terminal-toggle {
   flex: none;
-  min-height: 2.75rem;
-  padding: .2rem .55rem;
+  margin-left: auto;
+  padding: .18rem .5rem;
   border: 1px solid #50675a;
   border-radius: .3rem;
   background: transparent;
@@ -345,86 +493,14 @@ html { scroll-padding-top: var(--header-offset); }
   cursor: pointer;
 }
 
-.terminal-toggle { margin-left: auto; }
+.terminal-toggle:hover { background: #263832; }
 
-.terminal-toggle:hover,
-.terminal-form button:hover { background: #263832; }
-
-.term :is(button, input):focus-visible {
-  outline: 2px solid var(--terminal-green);
-  outline-offset: 2px;
-}
-
-.term-body {
-  min-block-size: 12.6rem;
-  padding: .85rem clamp(.75rem, 2vw, 1rem) 1rem;
-}
-
-.terminal-shell {
-  display: grid;
-  align-content: end;
-  gap: .5rem;
-}
-
-.terminal-shell[hidden] { display: none; }
-
-.terminal-hint {
-  color: var(--terminal-muted);
-  overflow-wrap: anywhere;
-}
-
-.terminal-hint code {
-  color: var(--terminal-green);
-  font: inherit;
-}
-
-.terminal-output {
-  min-height: 3rem;
-  max-height: 7.5rem;
-  overflow: auto;
-  overscroll-behavior: contain;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-  scrollbar-color: var(--terminal-muted) var(--deep);
-}
-
-.terminal-output p + p { margin-top: .45rem; }
-
-.terminal-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: .25rem .5rem;
-}
-
-.terminal-path {
-  grid-column: 1 / -1;
-  overflow-wrap: anywhere;
-}
-
-.terminal-form input {
-  width: 100%;
-  min-width: 0;
-  min-height: 2.75rem;
-  padding: .35rem .55rem;
-  border: 1px solid #50675a;
-  border-radius: .3rem;
-  background: #1e3027;
-  color: var(--terminal-ink);
-  font: 1rem / 1.35 var(--mono);
-}
-
-.terminal-form input::placeholder { color: var(--terminal-muted); }
+.term-body { padding: .95rem 1rem 1.1rem; }
 
 .term-body .is-pending { visibility: hidden; }
 
 .ln { overflow-wrap: anywhere; }
 
-.dim { color: var(--muted); }
-.ok { color: var(--green); }
-.acc { color: var(--green); }
-.warm { color: #764620; }
-.err { color: #a12722; }
 .term .dim { color: var(--terminal-muted); }
 .term .ok { color: var(--terminal-green); }
 .term .acc { color: #acd5eb; }
@@ -439,6 +515,115 @@ html { scroll-padding-top: var(--header-offset); }
   background: var(--terminal-green);
   vertical-align: -.06em;
 }
+
+/* Main project section */
+
+.featured-summary {
+  margin-top: .85rem;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+}
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.85rem, 2.4vw, 1.4rem);
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.pipeline-step {
+  position: relative;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--surface);
+  counter-increment: step;
+}
+
+.pipeline-step h3 {
+  font-size: 1.05rem;
+  letter-spacing: -.02em;
+}
+
+.pipeline-step h3::before {
+  display: block;
+  color: var(--green);
+  font: 650 .72rem / 1.6 var(--mono);
+  letter-spacing: .08em;
+  content: "0" counter(step);
+}
+
+.pipeline-step p {
+  margin-top: .3rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* Arrow between steps, in the gap. */
+.pipeline-step:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * clamp(.85rem, 2.4vw, 1.4rem));
+  width: clamp(.85rem, 2.4vw, 1.4rem);
+  color: var(--green);
+  font: 700 1.1rem / 1 var(--mono);
+  text-align: center;
+  transform: translateY(-50%);
+  content: "→";
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.featured-highlights h3 {
+  font: 650 .86rem / 1.4 var(--mono);
+}
+
+.featured-highlights ul {
+  margin: .7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featured-highlights li {
+  position: relative;
+  padding: .45rem 0 .45rem 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.featured-highlights li::before {
+  position: absolute;
+  left: .1rem;
+  color: var(--green);
+  font: 700 .95rem / 1.6 var(--mono);
+  content: "›";
+}
+
+.featured-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem 1.5rem;
+  margin-top: 1.4rem;
+}
+
+.featured-note {
+  color: var(--muted);
+  font: .8rem / 1.5 var(--mono);
+}
+
+.dim { color: var(--muted); }
+.err { color: #a12722; }
 
 .portfolio-section {
   border-top: 1px solid var(--line);
@@ -510,13 +695,7 @@ html { scroll-padding-top: var(--header-offset); }
 
 .project-rail .project { min-width: 0; }
 
-.project-rail .project.is-selected {
-  border-color: var(--green);
-  box-shadow: inset 0 0 0 1px var(--green);
-}
-
-.project,
-.toolkit {
+.project {
   border: 1px solid var(--line);
   border-radius: .6rem;
   background: var(--surface);
@@ -690,11 +869,6 @@ html { scroll-padding-top: var(--header-offset); }
   padding-bottom: 0;
 }
 
-.toolkit h3 {
-  margin-bottom: .65rem;
-  font: 650 .86rem / 1.4 var(--mono);
-}
-
 .location {
   margin-top: .7rem;
   color: var(--green);
@@ -707,14 +881,13 @@ html { scroll-padding-top: var(--header-offset); }
   align-items: center;
   justify-content: space-between;
   gap: .75rem 1.5rem;
-  margin-top: clamp(1.75rem, 4vw, 3rem);
   padding: clamp(1rem, 3vw, 1.5rem);
   border: 1px solid var(--line);
   border-radius: .6rem;
   background: var(--surface);
 }
 
-.contact-panel h2 {
+.contact-panel h3 {
   font-size: clamp(1.25rem, 2.5vw, 1.55rem);
   letter-spacing: -.025em;
 }
@@ -725,8 +898,10 @@ html { scroll-padding-top: var(--header-offset); }
 }
 
 @media (max-width: 54rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
-  .term { width: min(100%, 38rem); }
+  .hero, .featured-grid { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .feature-card { width: min(100%, 34rem); }
+  .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pipeline-step:nth-child(2)::after { display: none; }
 }
 
 @media (min-width: 58rem) {
@@ -754,6 +929,8 @@ html { scroll-padding-top: var(--header-offset); }
   .site-main { padding-top: clamp(1.65rem, 6vw, 2.8rem); }
   .timeline-entry { grid-template-columns: minmax(0, 1fr); }
   .timeline-description { margin-left: 0; }
+  .pipeline { grid-template-columns: minmax(0, 1fr); }
+  .pipeline-step::after { display: none; }
 }
 
 @media (max-width: 25rem) {
@@ -816,11 +993,28 @@ html { scroll-padding-top: var(--header-offset); }
   .nav-toggle-icon::after { transition: transform .18s var(--ease-out); }
 
   .intro { animation: arrive .5s var(--ease-out) both; }
-  .hero .term { animation: arrive .5s .09s var(--ease-out) both; }
+  .hero .feature-card { animation: arrive .5s .09s var(--ease-out) both; }
+
+  /* Each page shows for 4 s in turn, like pressing BOOT on the box.
+     Negative delays start pages 2 and 3 mid-cycle, so page 1 shows right away. */
+  .tft-page-1, .tft-page-2, .tft-page-3 { animation: tft-page 12s infinite; }
+  .tft-page-2 { animation-delay: -8s; }
+  .tft-page-3 { animation-delay: -4s; }
+  .tft-rec { animation: tft-blink 1.6s steps(2, jump-none) infinite; }
 
   @keyframes arrive {
     from { opacity: .82; transform: translateY(.45rem); }
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes tft-page {
+    0%, 32% { opacity: 1; }
+    33.34%, 98.5% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes tft-blink {
+    50% { opacity: .25; }
   }
 }
 

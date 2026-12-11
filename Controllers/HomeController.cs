@@ -17,24 +17,7 @@ public class HomeController(IOptions<Profile> profileOptions) : Controller
             return RedirectPermanent(Url.Content("~/"));
         }
 
-        var entries = new List<(string Level, string Label, string Value, bool IsQuoted)>
-        {
-            ("inf", "user: name", profile.Name, true),
-            ("inf", "user: location", profile.Location, true),
-            ("inf", "interests", string.Join(", ", profile.Interests), false),
-            ("wrn", "coffee", "level low, continuing anyway", false),
-        };
-
-        var bootLog = new List<LogLine>();
-        for (var i = 0; i < entries.Count; i++)
-        {
-            // Timestamps grow as 1, 4, 9, 16 ... ms so the log looks like a real boot.
-            var timestamp = TimeSpan.FromMilliseconds((i + 1) * (i + 1)).ToString(@"hh\:mm\:ss\.fff");
-            var entry = entries[i];
-            bootLog.Add(new LogLine(timestamp, entry.Level, entry.Label, entry.Value, entry.IsQuoted));
-        }
-
-        return View(new HomeViewModel(profile, bootLog));
+        return View(profile);
     }
 
     // Program.cs re-executes requests that end in an error status (e.g. 404) here,

@@ -21,8 +21,13 @@
     navigation.hidden = narrow.matches && !expanded;
   }
 
+  function syncHeaderOffset() {
+    document.documentElement.style.setProperty('--header-offset', `${Math.ceil(header.getBoundingClientRect().height) + 14}px`);
+  }
+
   function updateLocation() {
     frame = 0;
+    syncHeaderOffset();
     if (!sections.length) return;
 
     const marker = header.getBoundingClientRect().bottom + 28;

@@ -13,11 +13,38 @@ public class Profile
     public string Description { get; set; } = "";
     public string Intro { get; set; } = "";
     public string About { get; set; } = "";
+    public FeaturedProject Featured { get; set; } = new();
     public List<ProfileProject> Projects { get; set; } = [];
     public List<ProfileJob> WorkHistory { get; set; } = [];
-    public List<string> Stack { get; set; } = [];
-    public List<string> Interests { get; set; } = [];
     public List<ProfileLink> Links { get; set; } = [];
+}
+
+// The main project, shown in the hero and in its own section.
+public class FeaturedProject
+{
+    public string Name { get; set; } = "";
+    public string Category { get; set; } = "";
+    public string Tagline { get; set; } = "";
+    public string Summary { get; set; } = "";
+    public string Note { get; set; } = "";
+    public List<string> Highlights { get; set; } = [];
+    public List<FeaturedStep> Steps { get; set; } = [];
+    public List<FeaturedLogEntry> SerialLog { get; set; } = [];
+    public List<string> Tags { get; set; } = [];
+}
+
+public class FeaturedStep
+{
+    public string Title { get; set; } = "";
+    public string Detail { get; set; } = "";
+}
+
+public class FeaturedLogEntry
+{
+    public string Level { get; set; } = "inf";
+    public string Label { get; set; } = "";
+    public string Value { get; set; } = "";
+    public bool IsQuoted { get; set; }
 }
 
 public class ProfileLink
