@@ -9,6 +9,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@(ViewData["Title"] ?? profile.Name)</title>
     <meta name="description" content="@profile.Description" />
+    <meta name="theme-color" content="#19202a" />
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.dataset.theme = 'light';
+                document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f6f5ee');
+            }
+        } catch { }
+    </script>
     <link rel="icon" type="image/png" href="~/favicon.png" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     @await RenderSectionAsync("Head", required: false)
@@ -18,10 +27,6 @@
     <header class="site-header" data-site-header>
         <div class="wrap header-inner">
             <a class="brand" asp-controller="Home" asp-action="Index"><img class="brand-mark" src="~/images/ognjen-drazic.jpg" alt="" width="32" height="32" decoding="async" /> <span>@profile.Name</span></a>
-            <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>
-                <span class="nav-toggle-icon" aria-hidden="true"></span>
-                Menu
-            </button>
             <nav id="main-navigation" aria-label="Main">
                 <div class="nav-sections">
                     <a asp-controller="Home" asp-action="Index" asp-fragment="featured" data-section-link="featured">@profile.Featured.Name</a>
@@ -32,10 +37,25 @@
                 <div class="nav-profiles">
                     @foreach (var link in profile.Links)
                     {
-                        <a href="@link.Url">@link.Label <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
+                        <a href="@link.Url" target="_blank" rel="noopener noreferrer">@link.Label <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
                     }
                 </div>
             </nav>
+            <div class="header-controls">
+                <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode" hidden>
+                    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+                <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" hidden>
+                    <span class="nav-toggle-icon" aria-hidden="true"></span>
+                    Menu
+                </button>
+            </div>
         </div>
     </header>
 
@@ -47,6 +67,7 @@
         <span>&copy; @DateTime.Now.Year @profile.Name</span>
     </footer>
 
+    <script src="~/js/theme.js" asp-append-version="true" defer></script>
     <script src="~/js/navigation.js" asp-append-version="true" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
