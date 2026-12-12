@@ -72,47 +72,14 @@
             }
         </ol>
 
-        <div class="featured-grid">
-            <div class="featured-highlights">
-                <h3>What it does</h3>
-                <ul>
-                    @foreach (var highlight in featured.Highlights)
-                    {
-                        <li>@highlight</li>
-                    }
-                </ul>
-            </div>
-
-            <div class="term" data-terminal-loop>
-                <div class="bar">
-                    <span class="term-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="term-title" aria-hidden="true">blackbox: USB console /dev/ttyACM0</span>
-                    <button class="terminal-toggle" type="button" aria-controls="terminal-log" aria-label="Pause terminal animation" hidden>Pause</button>
-                </div>
-                <div class="term-body" id="terminal-log" aria-hidden="true">
-                    <p class="ln dim">*** Booting Zephyr OS build v4.x ***</p>
-                    @for (var i = 0; i < featured.SerialLog.Count; i++)
-                    {
-                        var entry = featured.SerialLog[i];
-                        // Timestamps grow as 1, 4, 9, 16 ... ms so the log looks like a real boot.
-                        var timestamp = TimeSpan.FromMilliseconds((i + 1) * (i + 1)).ToString(@"hh\:mm\:ss\.fff");
-                        var levelClass = entry.Level == "wrn" ? "warm" : "ok";
-                        <p class="ln">
-                            <span class="dim">[@timestamp]</span>
-                            <span class="@levelClass">&lt;@entry.Level&gt;</span>
-                            @if (entry.IsQuoted)
-                            {
-                                <text>@entry.Label = <span class="acc">"@entry.Value"</span></text>
-                            }
-                            else
-                            {
-                                <text>@entry.Label: @entry.Value</text>
-                            }
-                        </p>
-                    }
-                    <p class="ln terminal-prompt"><span class="ok">uart:~$</span> <span class="cur"></span></p>
-                </div>
-            </div>
+        <div class="featured-highlights">
+            <h3>What it does</h3>
+            <ul>
+                @foreach (var highlight in featured.Highlights)
+                {
+                    <li>@highlight</li>
+                }
+            </ul>
         </div>
 
         <div class="featured-footer">
@@ -152,7 +119,7 @@
                     </ul>
                     @if (!string.IsNullOrWhiteSpace(project.Url))
                     {
-                        <a class="project-link" href="@project.Url">View @project.Name on GitHub <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
+                        <a class="project-link" href="@project.Url" target="_blank" rel="noopener noreferrer">View @project.Name on GitHub <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
                     }
                 </li>
             }
@@ -201,7 +168,7 @@
                     <h3 id="contact-title">Get in touch</h3>
                     <p>Interested in working together? Say hello on LinkedIn.</p>
                 </div>
-                <a class="button button-secondary" href="@linkedIn.Url">Connect on LinkedIn <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
+                <a class="button button-secondary" href="@linkedIn.Url" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">&#x2197;&#xfe0e;</span></a>
             </section>
         }
     </section>
@@ -209,5 +176,4 @@
 
 @section Scripts {
     <script src="~/js/projects.js" asp-append-version="true" defer></script>
-    <script src="~/js/terminal.js" asp-append-version="true" defer></script>
 }

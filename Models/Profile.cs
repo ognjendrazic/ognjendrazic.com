@@ -29,7 +29,6 @@ public class FeaturedProject
     public string Note { get; set; } = "";
     public List<string> Highlights { get; set; } = [];
     public List<FeaturedStep> Steps { get; set; } = [];
-    public List<FeaturedLogEntry> SerialLog { get; set; } = [];
     public List<string> Tags { get; set; } = [];
 }
 
@@ -37,14 +36,6 @@ public class FeaturedStep
 {
     public string Title { get; set; } = "";
     public string Detail { get; set; } = "";
-}
-
-public class FeaturedLogEntry
-{
-    public string Level { get; set; } = "inf";
-    public string Label { get; set; } = "";
-    public string Value { get; set; } = "";
-    public bool IsQuoted { get; set; }
 }
 
 public class ProfileLink
